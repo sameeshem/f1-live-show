@@ -468,6 +468,16 @@
             </a>
         </div>
 
+        <!-- F1 News Ticker -->
+        <div class="news-ticker" style="margin: 30px 0; overflow: hidden; background: rgba(220,20,60,0.15); border: 1px solid rgba(220,20,60,0.4); border-radius: 10px; padding: 15px 0; position: relative;">
+            <div style="display: flex; align-items: center; gap: 15px; padding: 0 20px;">
+                <span style="background: #dc143c; color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; flex-shrink: 0;">📰 F1 News</span>
+                <div class="ticker-content" id="newsTicker" style="flex: 1; overflow: hidden; white-space: nowrap;">
+                    <!-- News items will be inserted here by JS -->
+                </div>
+            </div>
+        </div>
+
         <!-- Racing stripe bottom -->
         <div class="racing-stripe"></div>
 
@@ -578,8 +588,47 @@
                 0% { transform: scale(1); opacity: 1; }
                 100% { transform: scale(0) translateY(-50px); opacity: 0; }
             }
+            @keyframes tickerScroll {
+                0% { transform: translateX(100%); }
+                100% { transform: translateX(-100%); }
+            }
         `;
         document.head.appendChild(style);
+
+        // F1 News Ticker
+        const f1News = [
+            { title: "Max Verstappen extends Red Bull contract through 2028", source: "Red Bull Racing", url: "https://www.redbull.com/us-en/theredbulletin/max-verstappen-red-bull-racing-career-wins" },
+            { title: "Kimi Antonelli confirmed for Mercedes 2025 seat alongside Russell", source: "Mercedes-AMG F1", url: "https://www.mercedes-amg-f1.com" },
+            { title: "Red Bull RB21 breaks cover at Silverstone shakedown", source: "F1.com", url: "https://www.formula1.com" },
+            { title: "Verstappen: 'Hungry for more titles' after dominant 2024 season", source: "The Red Bulletin", url: "https://www.redbull.com/us-en/theredbulletin" },
+            { title: "Mercedes W16 development 'on track' for 2026 regulation changes", source: "Auto Motor und Sport", url: "https://www.auto-motor-und-sport.de" },
+            { title: "Antonelli: 'Dream come true' to race for Mercedes in F1", source: "FIA Formula 2", url: "https://www.fiaformula2.com" },
+            { title: "Red Bull Racing celebrates 100th podium finish in F1", source: "Red Bull Racing", url: "https://www.redbullracing.com" },
+            { title: "2025 F1 Calendar announced: 24 races including new Madrid GP", source: "Formula 1", url: "https://www.formula1.com" }
+        ];
+
+        function initNewsTicker() {
+            const ticker = document.getElementById('newsTicker');
+            if (!ticker) return;
+
+            // Create scrolling news items
+            const newsHTML = f1News.map(item => 
+                `<a href="${item.url}" target="_blank" style="color: #ffd700; text-decoration: none; font-weight: 600; margin: 0 30px; transition: color 0.3s; white-space: nowrap; display: inline-block;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#ffd700'">🏁 ${item.title} <span style="color: #888; font-weight: 400;">| ${item.source}</span></a>`
+            ).join(' ');
+
+            // Duplicate for seamless loop
+            ticker.innerHTML = newsHTML + '  ' + newsHTML;
+            ticker.style.animation = 'tickerScroll 40s linear infinite';
+            ticker.style.display = 'inline-block';
+            ticker.style.minWidth = '200%';
+
+            // Pause on hover
+            ticker.addEventListener('mouseenter', () => ticker.style.animationPlayState = 'paused');
+            ticker.addEventListener('mouseleave', () => ticker.style.animationPlayState = 'running');
+        }
+
+        // Initialize ticker
+        initNewsTicker();
     </script>
 </body>
 </html>
